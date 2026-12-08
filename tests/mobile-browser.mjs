@@ -96,6 +96,12 @@ try{
    await page.locator("[data-calendar-date]").first().click();
    assert.ok(await page.locator("#basket-date").inputValue());
    await touchTarget(page.locator("[data-calendar-date]").first(),"date button");
+   const dateTile=page.locator("[data-calendar-date]").first();
+   assert.equal(await dateTile.locator(".basket-flow__date-month").isVisible(),false,"mobile dates must not repeat the month");
+   assert.ok(await dateTile.locator(".basket-flow__date-weekday").isVisible(),"weekday remains visible");
+   assert.ok(await dateTile.locator(".basket-flow__date-number").isVisible(),"day number remains visible");
+   assert.ok((await page.locator("#basket-calendar-month").textContent()).trim(),"month heading remains visible");
+   assert.match(await dateTile.getAttribute("aria-label"),/\d{4}/,"full date remains accessible");
    assert.equal(await page.locator("#basket-flow-form").evaluate(el=>getComputedStyle(el).overflowY),"auto");
    assert.equal(await page.locator(".basket-flow__body").evaluate(el=>getComputedStyle(el).overflowY),"visible");
    const pay=await rect(page.locator("#basket-pay"));

@@ -937,7 +937,7 @@ check("Checkout, catalogue and restored baskets keep the picker docked unless fu
 
 check("All customer-facing pages load the isolated mobile-only stylesheet",
  ["index.html","sprouts.html","science.html","checkout.html","checkout-success.html","manage-subscription.html"].every(file=>
-  read(file).includes('href="mobile-finish.css?v=1" media="(max-width: 900px)"')));
+  read(file).includes('href="mobile-finish.css?v=2" media="(max-width: 900px)"')));
 const mobileCss=read("mobile-finish.css");
 check("Mobile layout preserves the approved desktop and removes clipped detail panels",
  mobileCss.includes("@media(max-width:900px)")&&
@@ -950,3 +950,7 @@ check("Mobile menu supports dismissal and resize without changing checkout",
  ["index.html","sprouts.html","science.html"].every(file=>read(file).includes('src="mobile-menu.js?v=1"'))&&
  read("mobile-menu.js").includes('matchMedia("(max-width: 900px)")')&&
  (()=>{try{new vm.Script(read("mobile-menu.js"));return true}catch{return false}})());
+
+check("Mobile date tiles show weekday and day number without repeating the month",
+ mobileCss.includes(".basket-flow__calendar-day .basket-flow__date-month{display:none}")&&
+ mobileCss.includes(".basket-flow__calendar-day .basket-flow__date-weekday{text-transform:uppercase}"));

@@ -1,6 +1,10 @@
 /* MicroSprouts — final phone/tablet pass. Loaded only at <=900px.
    Desktop composition, photographs, products and payment logic stay unchanged. */
 @media(max-width:900px){
+ /* The month stays in the heading; every date retains its full accessible label. */
+ .basket-flow__calendar-day .basket-flow__date-month{display:none}
+ .basket-flow__calendar-day .basket-flow__date-weekday{text-transform:uppercase}
+
  :root{--mobile-nav:64px;--mobile-gutter:clamp(16px,4vw,24px)}
  html{scroll-padding-top:16px}
  :is(.site-hero,.interior-head) .comp-nav:has(#menu-toggle){
@@ -209,8 +213,8 @@
  .basket-flow__calendar-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
  .basket-flow__calendar-arrow{width:30px;height:48px}
  .basket-flow__calendar-day{min-height:48px;padding:4px 1px}
- .basket-flow__date-weekday,.basket-flow__date-month{font-size:10px}
- .basket-flow__date-number{font-size:14px}
+ .basket-flow__date-weekday{font-size:11px}
+ .basket-flow__date-number{font-size:16px}
  .basket-flow__carousel-dock .basket-sprout-track{grid-auto-columns:minmax(140px,57%);scroll-snap-type:x proximity}
  .basket-flow .basket-sprout-track{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
  .basket-flow__carousel-dock .basket-sprout-card__visual{height:94px}
