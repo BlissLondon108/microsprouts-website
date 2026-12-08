@@ -35,3 +35,17 @@ jobs:
           node tests/cart-preview.mjs
           node tests/carousel-interaction.mjs
           node tests/payments.mjs
+  mobile-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test driver
+        run: npm install --no-save --no-package-lock playwright@1.51.1
+      - name: Check real mobile layouts and interactions (mock payments)
+        run: node tests/mobile-browser.mjs
