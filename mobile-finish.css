@@ -166,7 +166,6 @@
  .sprouts-grid{grid-template-columns:minmax(0,1fr);gap:17px}
  .sprouts-page .sprouts-grid .sprout-card__visual{height:clamp(185px,52vw,265px);min-height:0}
  .sprouts-page .sprouts-grid .sprout-card__body{padding:22px 22px}
- .sprouts-page .ms-orb-scene{height:clamp(295px,78vw,390px)}
  .checkout-page{padding:25px var(--mobile-gutter) 45px}
  .checkout-page .checkout-heading h1,.checkout-finish h1{font-size:clamp(34px,8.8vw,45px);line-height:1.1}
  .checkout-heading{margin-bottom:22px}

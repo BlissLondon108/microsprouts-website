@@ -934,3 +934,19 @@ check("Checkout, catalogue and restored baskets keep the picker docked unless fu
  html.includes('href="comp.css?v=sprout-gallery-4"')&&
  html.includes('href="science.html#top">Learn more</a>')&&
  html.includes('href="science.html#top">Read about the research</a>'));
+
+check("All customer-facing pages load the isolated mobile-only stylesheet",
+ ["index.html","sprouts.html","science.html","checkout.html","checkout-success.html","manage-subscription.html"].every(file=>
+  read(file).includes('href="mobile-finish.css?v=1" media="(max-width: 900px)"')));
+const mobileCss=read("mobile-finish.css");
+check("Mobile layout preserves the approved desktop and removes clipped detail panels",
+ mobileCss.includes("@media(max-width:900px)")&&
+ mobileCss.includes(".sprout-card__panel--details{display:none}")&&
+ mobileCss.includes(".sprout-card[data-detail-open=\"true\"] .sprout-card__panel--details{display:flex")&&
+ mobileCss.includes("font-size:16px;min-height:44px")&&
+ mobileCss.includes("height:100dvh")&&mobileCss.includes("position:sticky;bottom:0")&&
+ mobileCss.includes("overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain"));
+check("Mobile menu supports dismissal and resize without changing checkout",
+ ["index.html","sprouts.html","science.html"].every(file=>read(file).includes('src="mobile-menu.js?v=1"'))&&
+ read("mobile-menu.js").includes('matchMedia("(max-width: 900px)")')&&
+ (()=>{try{new vm.Script(read("mobile-menu.js"));return true}catch{return false}})());
